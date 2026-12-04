@@ -22,7 +22,7 @@ public class ApiClient(HttpClient httpClient)
         return forecasts?.ToArray() ?? [];
     }
 
-    public async Task<IReadOnlyCollection<Container>> GetTasksAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyCollection<Container>> GetContainersAsync(CancellationToken cancellationToken = default)
     {
         List<Container> containers = [];
         await foreach (var container in httpClient.GetFromJsonAsAsyncEnumerable<Container>("/containers", cancellationToken))
@@ -34,11 +34,21 @@ public class ApiClient(HttpClient httpClient)
         }
         return containers;
     }
+
+    public async Task<IReadOnlyCollection<Task>> GetTasksAsync(CancellationToken cancellationToken = default)
+    {
+        List<Task> tasks = [];
+        await foreach (var task in httpClient.GetFromJsonAsAsyncEnumerable<Task>("/tasks", cancellationToken))
+        {
+            if (task is not null)
+            {
+                tasks.Add(task);
+            }
+        }
+        return tasks;
+    }
 }
 
-public record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
-
+public record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary);
 public record Container(string Name);
+public record Task(int Id, string Description, DateTime Deadline);

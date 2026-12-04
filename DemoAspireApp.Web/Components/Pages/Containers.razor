@@ -38,6 +38,6 @@ else
 
     protected override async System.Threading.Tasks.Task OnInitializedAsync()
     {
-        containers = await Api.GetTasksAsync();
+        containers = await Api.GetContainersAsync();
     }
 }

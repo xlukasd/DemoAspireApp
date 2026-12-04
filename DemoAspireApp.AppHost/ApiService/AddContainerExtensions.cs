@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Aspire.Hosting.Dotnet;
+using Microsoft.Extensions.DependencyInjection;
 using System.Net.Mime;
 using System.Text;
 using System.Text.Json;
@@ -6,7 +7,7 @@ namespace DemoAspireApp.AppHost.ApiService
 {
     internal static class AddContainerExtensions
     {
-        internal static IResourceBuilder<ProjectResource> WithAddContainerCommand(this IResourceBuilder<ProjectResource> resourceBuilder)
+        internal static IResourceBuilder<DotnetProjectResource> WithAddContainerCommand(this IResourceBuilder<DotnetProjectResource> resourceBuilder)
         {
             resourceBuilder.WithHttpCommand(
                 path: "/containers",
